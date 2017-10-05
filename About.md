@@ -53,8 +53,8 @@ SetKeyDelay(x,y){	; Needed for v1, but not for v2.
 If the function in the new thread causes an exception to be thrown, you cannot catch it, eg,
 
 ```autohotkey
-try
-	mythreadFunc.call()	; Calling thread cannot catch exceptions. But it will not exit due to exceptions in the new thread.
+try				; Calling thread cannot catch exceptions.
+	mythreadFunc.call() 	; But it will not exit due to exceptions in the new thread.
 ```
 
 will still cause the exception, if not handled in the new thread. However, the _calling thread_ will continue. You can set the parameter `failRet` to any value you want to be returned from the function call if there was an error. __Note:__ You can easily modify the class to `catch` exceptions in the method `newThread()`, if desired.
