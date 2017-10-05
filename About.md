@@ -58,3 +58,8 @@ try
 ```
 
 will still cause the exception, if not handled in the new thread. However, the _calling thread_ will continue. You can set the parameter `failRet` to any value you want to be returned from the function call if there was an error. __Note:__ You can easily modify the class to `catch` exceptions in the method `newThread()`, if desired.
+
+### Misc
+
+* Recursive function calls are supported.
+* You can use a `threadFunc` with `setTimer`. You could easily modify the class to retain the return value from the timer thread.
