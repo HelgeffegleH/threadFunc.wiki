@@ -29,16 +29,16 @@ fn := new threadFunc(fn [,boundParams:="",threadSettings:="",failRet:="",mute:=t
 This parameter should be an associative array on the form
 
 ```autohotkey
-threadSettings := {funcName1:[param1,...], funcName2:"param1"} ; The parameters can be a comma delimited string or an array.
+threadSettings := {funcName1:[param1,...], funcName2:"param1"}
 ```
 
-where the function `funcName` will be called with the associated parameters in the new thread, to set thread settings. For example,
+where the function `funcName` will be called with the associated parameters in the new thread. For example,
 
 ```autohotkey
 threadSettings := {SendMode:"Event", SetKeyDelay:[50,120]} 
 ```
 
-will cause the function in the new thread to use these settings. `funcName` can also be a `func` object.  The intended usage is in particular for `v2`, where all commands are functions. Hence, in `v1` you need to define the corresponding function yourself, eg,
+will cause the function in the new thread to use these settings. `funcName` can also be a `func` object. The parameters can be a comma delimited string or an array. The intended usage is in particular for `v2`, where all commands are functions. Hence, in `v1` you need to define the corresponding function yourself, eg,
 
 ```autohotkey
 threadSettings := {"SetKeyDelay":[100,200]}
