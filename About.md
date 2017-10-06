@@ -4,7 +4,7 @@ For calling a function in a new (ahk) [thread](https://lexikos.github.io/v2/docs
 Basic  usage:
 
 ```autohotkey
-fn := new threadFunc("functionNameOrObject")
+fn := new threadFunc(functionNameOrObject)
 ret := fn.call()
 ```
 ## Documentation
