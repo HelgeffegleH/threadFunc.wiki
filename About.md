@@ -109,12 +109,13 @@ The above case certainly isn't unmanagable, but what if you are calling the user
 ```autohotkey
 userTf:= new threadFunc("userFunc")
 myTf := new threadFunc("yourFunction",boundParams := [userTf], threadSettings := {detectHiddenWindows:"on"})
-tf.call()
+myTf.call()
 yourFunction(userFunc){
 	; This is called in a new thread where detecthiddenwindows is on
 	; Do things where detectHiddenWindows needs to be on
-	userFunc.call()	; User function is called with user default settings. 
-			; Exceptions in user func doesn't exit this thread.
+	userFunc.call()	; User function is called with user default settings.
+			; Thread setting changes in userFunc func does not affect this thread.
+			; Exceptions in userFunc doesn't exit this thread.
 	; Do things where detectHiddenWindows needs to be on
 	; Doesn't need to restore user settings
 }
